@@ -126,8 +126,9 @@
               <p class="small" id="browse"> Martins P, Mariano D, Carvalho FC, Bastos LL, Moraes L, Paixão V and Cardoso de Melo-Minardi R (2023). <strong>Propedia v2.3: A novel representation approach for the peptide-protein interaction database using graph-based structural signatures</strong>. Front. Bioinform. 3:1103103. doi: https://doi.org/10.3389/fbinf.2023.1103103
               </p>
 
-              <label class="badge bg-dark">Propedia 26 (2026)</label>
-              <p class="small" id="browse"><em>In development.</em>
+              <label class="badge bg-dark orange">Propedia 26 (2026)</label>
+              <p class="small" id="browse">
+                MARIANO, Diego et al. <strong>Propedia 26: an expanded and updated database of protein–peptide interactions for machine learning applications.</strong> Nucleic Acids Research, p. gkag1025, 2026. doi: <a href="https://doi.org/10.1093/nar/gkag1025" target="_blank">10.1093/nar/gkag1025</a>
               </p>
             </div>
           </div>
