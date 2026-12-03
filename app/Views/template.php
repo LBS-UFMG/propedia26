@@ -3,7 +3,7 @@
 
 <head>
     <title>Propedia – The Protein-Peptide Interaction Database</title>
-    <?php $version = "3.26.825"; // 8-ago-2026 
+    <?php $version = "3.26.1203"; // 12-dez-2026 
     ?>
 
     <meta charset="utf-8">

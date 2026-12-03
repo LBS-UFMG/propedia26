@@ -26,6 +26,10 @@
         </div>
 
         <span><label class="badge bg-dark mt-3">Cite:</label></span>
+        <p class="small text-muted border-start border-dark mx-3 col-11 bg-light p-2 mb-2">
+          MARIANO, Diego et al. <strong>Propedia 26: an expanded and updated database of protein–peptide interactions for machine learning applications.</strong> Nucleic Acids Research, p. gkag1025, 2026. doi: <a href="https://doi.org/10.1093/nar/gkag1025" target="_blank">10.1093/nar/gkag1025</a>
+        </p>
+          
         <p class="small text-muted border-start border-dark mx-3 col-11 bg-light p-2">
           Martins, P.M., Santos, L.H., Mariano, D. et al. <strong>Propedia: a database for protein–peptide identification based on a hybrid clustering algorithm</strong>. BMC Bioinformatics 22, 1 (2021). https://doi.org/10.1186/s12859-020-03881-z
         </p>
@@ -754,17 +758,20 @@
       </div>
       <div class="modal-body">
         <p class="small text-muted">We kindly ask that you cite both the original article and the most recent published article from the database. You can cite the other articles if you use data and functionalities from specific versions.</p>
-        <label class="badge bg-dark mt-3">Original paper (2021)</label>
-        <p class="small border p-2 rounded bg-light" id="browse1"> Martins, P.M., Santos, L.H., Mariano, D. et al. <strong>Propedia: a database for protein–peptide identification based on a hybrid clustering algorithm.</strong> BMC Bioinformatics 22, 1 (2021). doi: <a href="https://doi.org/10.1186/s12859-020-03881-z" target="_blank">10.1186/s12859-020-03881-z</a>
+        
+        <label class="badge bg-dark mt-3"><strong>Propedia 26 (2026)</strong></label>
+        <p class="small border p-2 rounded bg-light" id="browse3">
+          MARIANO, Diego et al. <strong>Propedia 26: an expanded and updated database of protein–peptide interactions for machine learning applications.</strong> Nucleic Acids Research, p. gkag1025, 2026. doi: <a href="https://doi.org/10.1093/nar/gkag1025" target="_blank">10.1093/nar/gkag1025</a>
         </p>
 
         <label class="badge bg-dark mt-3">Propedia v2.3 (2023)</label>
         <p class="small border p-2 rounded bg-light" id="browse2"> Martins P, Mariano D, Carvalho FC, Bastos LL, Moraes L, Paixão V and Cardoso de Melo-Minardi R (2023). <strong>Propedia v2.3: A novel representation approach for the peptide-protein interaction database using graph-based structural signatures</strong>. Front. Bioinform. 3:1103103. doi: <a href="https://doi.org/10.3389/fbinf.2023.1103103" target="_blank">10.3389/fbinf.2023.1103103</a>
         </p>
-
-        <label class="badge bg-dark mt-3">Propedia 26 (2026)</label>
-        <p class="small border p-2 rounded bg-light" id="browse3"><em>In development.</em>
+        
+        <label class="badge bg-dark mt-3">Original paper (2021)</label>
+        <p class="small border p-2 rounded bg-light" id="browse1"> Martins, P.M., Santos, L.H., Mariano, D. et al. <strong>Propedia: a database for protein–peptide identification based on a hybrid clustering algorithm.</strong> BMC Bioinformatics 22, 1 (2021). doi: <a href="https://doi.org/10.1186/s12859-020-03881-z" target="_blank">10.1186/s12859-020-03881-z</a>
         </p>
+
       </div>
 
       <div class="modal-footer">
