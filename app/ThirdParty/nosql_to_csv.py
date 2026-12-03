@@ -1,3 +1,5 @@
+import os
+import tempfile
 import sys
 import re
 
@@ -15,13 +17,20 @@ result_data = []
 
 for line in open(nosql_file).readlines():
 
+    if not line.endswith("\n"):
+        continue
     line = line.split("\t")
+    if len(line) < 4 or not line[2].strip():
+        continue
 
     complex_name = line[0]
 
     # INFO ALINGMENT (SCORES, RMSD, ETC)
     align_info = [d for d in re.split(r'[()]', line[2])
                     if d.strip()][0].split(",")
+
+    if len(align_info) < 9:
+        continue
 
     aligned_vertices = align_info[1]
     rmsd = align_info[3]
@@ -47,10 +56,10 @@ for line in open(nosql_file).readlines():
                             if d.strip() and d.strip() != ","]
 
         query_aligned_res = [r[3] for r in aligned_res_info
-                                if int(r[7]) == 0]
+                                if len(r) >= 8 and r[7] == "0"]
 
         subject_aligned_res = [r[6] for r in aligned_res_info
-                                if int(r[7]) == 0]
+                                if len(r) >= 8 and r[7] == "0"]
 
         result_data.append((complex_name, alignment_score, rmsd,
                             ",".join(query_aligned_res),
@@ -60,7 +69,7 @@ for line in open(nosql_file).readlines():
 result_data = sorted(result_data, key=lambda x: float(x[1]),
                         reverse=True)
 
-result_csv = open(PROJECT_DIR + "result.csv", "w")
+result_csv = tempfile.NamedTemporaryFile(mode="w", prefix=".result-", dir=PROJECT_DIR, delete=False)
 headers = "COMPLEX NAME;ALIGNMENT SCORE;RMSD;"\
             "QUERY ALIGNED RESIDUES;"\
             "SUBJECT ALIGNED RESIDUES\n"
@@ -68,3 +77,4 @@ result_csv.write(headers)
 for r in result_data:
     result_csv.write(";".join(r) + "\n")
 result_csv.close()
+os.replace(result_csv.name, os.path.join(PROJECT_DIR, "result.csv"))

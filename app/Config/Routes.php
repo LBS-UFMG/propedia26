@@ -14,10 +14,10 @@ $routes->get('/explore/data', 'Home::exploreData');
 $routes->get('/explore/export', 'Home::exploreExport');
 $routes->post('/blast', 'Blast::index');
 $routes->post('/run', 'Project::create');
-$routes->get('/export/pymol/(:any)', 'Export::pymol/$1');
-$routes->get('/export/pdb-to-pymol/(:any)', 'Export::pdb_to_pymol/$1');
+$routes->get('/export/pymol/([A-Za-z0-9]{6})', 'Export::pymol/$1');
+$routes->get('/export/pdb-to-pymol/([A-Za-z0-9]{4})', 'Export::pdb_to_pymol/$1');
 
-$routes->get('/entry/(:any)', 'Entry::entry/$1');
-$routes->get('/multipro/(:any)', 'Entry::multipro/$1');
+$routes->get('/entry/([A-Za-z0-9_-]+)', 'Entry::entry/$1');
+$routes->get('/multipro/([A-Za-z0-9_-]+)', 'Entry::multipro/$1');
 $routes->post('/probis', 'Search::probis');
-$routes->get('/project/(:any)', 'Search::project/$1');
+$routes->get('/project/([A-Za-z0-9]{6})', 'Search::project/$1');

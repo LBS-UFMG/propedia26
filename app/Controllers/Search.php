@@ -210,7 +210,7 @@ class Search extends BaseController
 
         $resultcsv = $save_dir . "result.csv";
 
-        if($data['is_running'] != 'ready'){
+        if (is_file($nosql) && (!is_file($resultcsv) || filemtime($nosql) >= filemtime($resultcsv))) {
             system("python ../app/ThirdParty/nosql_to_csv.py {$save_dir}result.nosql {$save_dir}"); # recria o arquivo a cada refresh
         }
 

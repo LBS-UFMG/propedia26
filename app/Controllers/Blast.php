@@ -23,15 +23,17 @@ class Blast extends BaseController
             $where = 'peptides';
         }
 
-        $fp = fopen('../writable/blast/tmp.fasta', 'w');
+        $queryFile = tempnam(WRITEPATH . 'blast', 'query-');
+        $fp = fopen($queryFile, 'w');
         fwrite($fp, $data['sequence']);
         fclose($fp);
 
 
-        $output = shell_exec('blastp -query ../writable/blast/tmp.fasta -subject data/' . $where . '.fasta -outfmt="6 qseqid sseqid pident score slen sstart send qlen qstart qend qframe positive sseq" -max_target_seqs 50' . $tamanho);
+        $output = shell_exec('blastp -query ' . escapeshellarg($queryFile) . ' -subject data/' . $where . '.fasta -outfmt="6 qseqid sseqid pident score slen sstart send qlen qstart qend qframe positive sseq" -max_target_seqs 50' . $tamanho);
 
         // dd('blastp -query ../writable/blast/tmp.fasta -subject data/' . $where . '.fasta -outfmt="6 qseqid sseqid pident score slen sstart send qlen qstart qend qframe positive" -max_target_seqs 50' . $tamanho);
 
+        unlink($queryFile);
         $out = explode("\n", (string) $output);
         $i = 0;
         $data['result'] = array();
