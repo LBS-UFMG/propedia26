@@ -1,0 +1,41 @@
+name: Propedia CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: propedia-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea
+        with:
+          php-version: '8.5'
+          extensions: intl, mbstring
+          coverage: none
+      - name: Check PHP and Python syntax
+        run: |
+          git ls-files -z '*.php' spark | xargs -0 -r -n 100 php -l > "$RUNNER_TEMP/php-lint.log" || { cat "$RUNNER_TEMP/php-lint.log"; exit 1; }
+          python3 -m py_compile app/ThirdParty/nosql_to_csv.py ops/*.py
+      - name: Test the homepage, Explore API and a bundled example
+        env:
+          CI_ENVIRONMENT: production
+        run: |
+          php -S 127.0.0.1:8080 -t public public/index.php > "$RUNNER_TEMP/propedia.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --fail --silent --output /dev/null http://127.0.0.1:8080/
+          python3 ops/check_site.py http://127.0.0.1:8080/ || { cat "$RUNNER_TEMP/propedia.log"; exit 1; }
